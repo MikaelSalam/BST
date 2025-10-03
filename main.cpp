@@ -110,6 +110,30 @@ void freeTree(BSTNode* root) {
 
 int main() {
 
+    BSTNode* root = nullptr;
+   
+    insertRecursive( root, 8);
+    insertIterative(root , 3);
+    insertIterative(root , 10);
+    insertRecursive(root , 1);
+    insertRecursice(root , 6);
+    insertIterative(root , 14);
+    insertRecursive(root , 4);
+    insertIterative(root , 7);
+    insertRecursive(root , 13);
+
+    cout << "Inorder Traversal: ";
+    inorderPrint(root);
+    cout << "\n";
+
+    cout << "Search 7 (rec) : " <<
+         (searchRecursive(root,7)? "Found" : "Not Found") << "\n";
+    cout << "Search 9 (it) : "  << 
+         (searchIterative(root,9)? "Found" : "Not Found") << "\n";
+
+    freeTree(root);
+
+
 
     return 0;
 }
