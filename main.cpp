@@ -108,6 +108,19 @@ void freeTree(BSTNode* root) {
 }
 
 
+BSTNode* minValueNode(BSTNode* root) {
+   if(root == nullptr) {
+      return nullptr;
+   }
+
+   BSTNode* cur = root;
+   while (cur->left) {
+       cur = cur->left;
+   }
+   return cur;
+}
+
+
 int main() {
 
     BSTNode* root = nullptr;
@@ -116,7 +129,7 @@ int main() {
     insertIterative(root , 3);
     insertIterative(root , 10);
     insertRecursive(root , 1);
-    insertRecursice(root , 6);
+    insertRecursive(root , 6);
     insertIterative(root , 14);
     insertRecursive(root , 4);
     insertIterative(root , 7);
