@@ -120,6 +120,34 @@ BSTNode* minValueNode(BSTNode* root) {
    return cur;
 }
 
+void deleteRecursive(BSTNode*& root, int key) {
+   if(root == nullptr) {
+      return;
+   }
+
+    if (key < root->data) {
+        deleteRecursive(root->left, key);
+    } else if( key > root->data) {
+        deleteRecursive(root->right, key);
+    } else {
+
+      if(!root->left && !root->right) {
+         delete root;
+         root = nullptr;
+      } 
+       else if(!root->left || !root->right) {
+         BSTNode* child = root->left ? root->left : root->right;
+         delete root;
+         root = child;
+       }
+       else {
+         BSTNode* succ = minValueNode(root->right);
+         root->data = succ->data;
+         deleteRecursive(root->right, succ->data);
+       }
+     }
+}
+
 
 int main() {
 
